@@ -1,0 +1,13 @@
+# Virtual environment
+.venv/
+venv/
+
+# Dataset (large Kaggle images & CSV - see README.md for download steps)
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Streamlit local config
+.streamlit/
