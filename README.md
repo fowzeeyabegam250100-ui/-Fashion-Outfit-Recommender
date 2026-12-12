@@ -1,5 +1,7 @@
 # Fashion Outfit Recommender Using Content-Based Filtering
 
+**Live App:** https://5w6hweofcw8jlgijddxnr4.streamlit.app/
+
 A simple Python + Streamlit web application that recommends **similar fashion items** using **TF-IDF & Cosine Similarity**, and builds a **complete matching outfit** (topwear, bottomwear, footwear, and one accessory) using gender, occasion, and colour-matching rules.
 
 ---
