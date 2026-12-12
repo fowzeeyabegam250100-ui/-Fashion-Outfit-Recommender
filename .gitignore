@@ -2,7 +2,7 @@
 .venv/
 venv/
 
-# Dataset (large Kaggle images & CSV - see README.md for download steps)
+# Keep additional local dataset files out of Git; tracked dataset files remain included.
 data/
 
 # Python cache

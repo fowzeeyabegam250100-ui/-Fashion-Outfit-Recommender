@@ -6,6 +6,8 @@ outfit completion.
 """
 
 import os
+import urllib.request
+import zipfile
 import streamlit as st
 
 from outfit import build_outfit
@@ -19,8 +21,37 @@ from recommender import (
 
 # Paths relative to this file so the app runs cleanly from the project root.
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-CSV_PATH = os.path.join(BASE_DIR, "data", "styles.csv")
-IMAGES_DIR = os.path.join(BASE_DIR, "data", "images")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+CSV_PATH = os.path.join(DATA_DIR, "styles.csv")
+IMAGES_DIR = os.path.join(DATA_DIR, "images")
+KAGGLE_DATASET_URL = (
+    "https://www.kaggle.com/api/v1/datasets/download/paramaggarwal/fashion-product-images-small"
+)
+
+
+def ensure_dataset() -> None:
+    """
+    Download and extract the Kaggle dataset if data/styles.csv or data/images/
+    is missing (for example, on a fresh Streamlit Community Cloud deployment).
+    Skips the duplicate 'myntradataset/' folder inside the archive to save space.
+    """
+    if os.path.exists(CSV_PATH) and os.path.isdir(IMAGES_DIR):
+        return
+
+    os.makedirs(DATA_DIR, exist_ok=True)
+    zip_path = os.path.join(DATA_DIR, "archive.zip")
+
+    with st.spinner("First-time setup: downloading Fashion Product Images dataset (~565 MB)..."):
+        urllib.request.urlretrieve(KAGGLE_DATASET_URL, zip_path)
+
+    with st.spinner("Extracting styles.csv and images..."):
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            for member in zf.namelist():
+                if member == "styles.csv" or member.startswith("images/"):
+                    zf.extract(member, DATA_DIR)
+
+    if os.path.exists(zip_path):
+        os.remove(zip_path)
 
 st.set_page_config(
     page_title="Fashion Outfit Recommender",
@@ -52,6 +83,7 @@ def main():
     st.title("Fashion Outfit Recommender")
     st.caption("Content-Based Filtering with TF-IDF, Cosine Similarity, and Rule-Based Outfit Matching")
 
+    ensure_dataset()
     if not os.path.exists(CSV_PATH) or not os.path.isdir(IMAGES_DIR):
         st.error("Dataset not found. Make sure `data/styles.csv` and `data/images/` exist.")
         st.stop()

@@ -28,8 +28,8 @@ fashion-outfit-recommender/
    ```
 
 2. **Dataset (`data/styles.csv` and `data/images/`):**
-   - Uses Kaggle's **Fashion Product Images (Small)** dataset (`paramaggarwal/fashion-product-images-small`).
-   - Place `styles.csv` and the `images/` folder inside `data/`.
+   - The Kaggle **Fashion Product Images (Small)** dataset (`paramaggarwal/fashion-product-images-small`) is included in this repository.
+   - Kaggle lists the dataset license as MIT. See the [original dataset page](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small).
 
 3. **Create and activate a virtual environment (if not already created):**
    ```powershell
